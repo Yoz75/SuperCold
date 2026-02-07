@@ -14,8 +14,13 @@ namespace SuperCold
         private void Start()
         {
             Rigidbody = GetComponent<Rigidbody2D>();
-            Rigidbody.linearVelocityX = Speed;
+            Rigidbody.linearVelocity = transform.TransformDirection(Speed * Vector3.right);            
         }
+
+        /*private void FixedUpdate()
+        {
+            Rigidbody.linearVelocity = Rigidbody.linearVelocity.normalized * Speed * Time.timeScale;
+        }*/
 
         private void OnCollisionEnter2D(Collision2D collision)
         {
@@ -23,10 +28,17 @@ namespace SuperCold
             
             if (health != null)
             {
-
+                health.Damage(Damage);
+                Destroy(gameObject);
             }
 
             if(AvailableRicochets <= 0) Destroy(gameObject);
+            AvailableRicochets--;
+
+            /*var v = Rigidbody.linearVelocity;
+            var n = collision.GetContact(0).normal;
+
+            Rigidbody.linearVelocity = Vector2.Reflect(v, n);*/
         }
     }
 }

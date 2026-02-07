@@ -1,9 +1,5 @@
 using UnityEngine;
 using UnityEditor;
-using System.Text;
-using System.Collections.Generic;
-using UnityEngine.PlayerLoop;
-
 namespace theaaa
 {
     /// <summary>

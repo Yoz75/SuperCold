@@ -19,7 +19,7 @@ namespace SuperCold
 
         void Update()
         {
-            Renderer.color = Color.Lerp(FrozenTimeColor, NormalTimeColor, Time.TimeScale);
+            Renderer.color = Color.Lerp(FrozenTimeColor, NormalTimeColor, Time.timeScale);
         }
     }
 }

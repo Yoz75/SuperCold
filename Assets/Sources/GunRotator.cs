@@ -14,10 +14,7 @@ namespace SuperCold
             Vector3 worldPosition = Camera.ScreenToWorldPoint(screenPosition);
             worldPosition.z = transform.position.z;
 
-            Vector2 direction = worldPosition - transform.position;
-            float rotationAngle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-
-            transform.rotation = Quaternion.Euler(0, 0, rotationAngle);
+            Rotator.RotateTo(transform, worldPosition);
         }
     }
 }
