@@ -14,11 +14,9 @@ namespace SuperCold
         [SerializeField] private float MinTimeScale = 0, MaxTimeScale = 1;
 
         Vector2 SmoothedDelta;
-        private float FixedTimeStap;
 
         private void Start()
         {
-            FixedTimeStap = Time.fixedDeltaTime;
             Physics2D.simulationMode = SimulationMode2D.Script;
         }
 
