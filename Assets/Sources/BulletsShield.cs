@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 namespace SuperCold
@@ -7,11 +8,10 @@ namespace SuperCold
     /// </summary>
     public class BulletsShield : MonoBehaviour
     {
-        [SerializeField] int PlayerBulletLayer;
-
         private void OnCollisionEnter2D(Collision2D collision)
         {
-            if(collision.gameObject.layer == PlayerBulletLayer)
+            var bullet = collision.gameObject.GetComponent<Bullet>();
+            if(bullet != null)
             {
                 Destroy(collision.gameObject);
             }
