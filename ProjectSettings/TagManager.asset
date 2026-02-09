@@ -5,11 +5,15 @@ TagManager:
   serializedVersion: 3
   tags:
   - Folder
+  - Enemy
+  - Gun
+  - ShotSoundPlayer
+  - KilledEnemiesCounter
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Enemy
   - Water
   - UI
   - PlayerBullets

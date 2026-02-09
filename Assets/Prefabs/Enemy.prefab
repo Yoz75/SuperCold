@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3485528463051692896}
   - component: {fileID: 5409971124652107768}
   - component: {fileID: 5924726510748185826}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Gun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -118,8 +118,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a30496c715e273e40ba986c2b3415775, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SuperCold.EnemyBrain
-  ShotsPerSecond: 0.5
-  ShotsPerSecondError: 0.15
+  ShotsPerSecond: 0.8
+  ShotsPerSecondError: 0.1
   MaxShotDistance: 5
   Mask:
     serializedVersion: 2
@@ -136,7 +136,7 @@ GameObject:
   - component: {fileID: 6290117178078188196}
   - component: {fileID: 2292692222539303299}
   - component: {fileID: 6875375128694075387}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Arms
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -260,9 +260,13 @@ GameObject:
   - component: {fileID: 2012049545959534819}
   - component: {fileID: 929660159933674844}
   - component: {fileID: 5803466149434314166}
-  m_Layer: 0
+  - component: {fileID: 5484439891720376069}
+  - component: {fileID: 1086117002609476490}
+  - component: {fileID: -2221358004331253822}
+  - component: {fileID: -6774473110660496102}
+  m_Layer: 3
   m_Name: Enemy
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -456,9 +460,45 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 5484439891720376069}
+        m_TargetAssemblyTypeName: SuperCold.BulletsAdder, Assembly-CSharp
+        m_MethodName: Add
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 5803466149434314166}
         m_TargetAssemblyTypeName: SuperCold.SwapperWithPlayer, Assembly-CSharp
         m_MethodName: Swap
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1086117002609476490}
+        m_TargetAssemblyTypeName: SuperCold.Spawner, Assembly-CSharp
+        m_MethodName: Spawn
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: -2221358004331253822}
+        m_TargetAssemblyTypeName: SuperCold.KilledEnemiesCounterUpdater, Assembly-CSharp
+        m_MethodName: UpdateCounter
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -493,3 +533,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 172a1649156ab82448deb5e7bd670dd3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SuperCold.SwapperWithPlayer
+--- !u!114 &5484439891720376069
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6486848433911445819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f053ed813512f034a98a786c5526814a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SuperCold.BulletsAdder
+--- !u!114 &1086117002609476490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6486848433911445819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 80b07099f0b9815428f172b6e8289e9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SuperCold.Spawner
+  SpawnedPrefab: {fileID: 8252332957730523173, guid: f2e82d91e5aba8c47993cd6acf3e69c9, type: 3}
+--- !u!114 &-2221358004331253822
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6486848433911445819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a6c8a327a0fe3449b8996a22e4b6370, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SuperCold.KilledEnemiesCounterUpdater
+--- !u!114 &-6774473110660496102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6486848433911445819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5e5331d8d1d51584ba39976521977f7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SuperCold.DestroyOnDefeat

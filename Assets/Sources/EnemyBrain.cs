@@ -1,3 +1,4 @@
+using NUnit.Framework.Constraints;
 using System.Collections;
 using UnityEngine;
 
@@ -10,7 +11,6 @@ namespace SuperCold
         [SerializeField] private float ShotsPerSecondError = 0.2f;
         [SerializeField] private float MaxShotDistance = 5f;
         [SerializeField] private LayerMask Mask;
-        private float Timer = 0;
 
         private Spawner BulletSpawner;
 
@@ -26,12 +26,7 @@ namespace SuperCold
             {
                 float resultSPS = ShotsPerSecond + ShotsPerSecondError * (Random.value * 2 - 1f);
                 
-                while(Timer < 1)
-                {
-                    yield return null;
-                    Timer += UnityEngine.Time.deltaTime;
-                }
-                Timer = 0;
+                yield return new WaitForSeconds(1f / resultSPS);
 
                 var hit = Physics2D.Raycast(transform.position, transform.right, MaxShotDistance, Mask.value);
 

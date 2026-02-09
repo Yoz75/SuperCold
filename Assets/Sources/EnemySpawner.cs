@@ -1,5 +1,6 @@
 using CSC;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -15,22 +16,38 @@ namespace SuperCold
     public class EnemySpawner : MonoBehaviour
     {
         [SerializeField] private Transform Player;
+        [SerializeField] private float Cooldown = 1;
         [SerializeField] private float MaxSpawnDistance, MinSpawnDistance;
         [SerializeField] private List<WeightedGameobject> EnemyPrefabs;
 
         private bool CanSpawn = true;
+        private int SpawnedCount = 0;
 
-        private void Update()
+        private void Start()
         {
-            float distance = Vector3.Distance(transform.position, Player.position);
+            StartCoroutine(SpawnCoroutine());
+        }
 
-            if (distance < MaxSpawnDistance && distance > MinSpawnDistance && CanSpawn)
+        private IEnumerator SpawnCoroutine()
+        {
+            while(true)
             {
-                var prefab = WeightedSelect<List<WeightedGameobject>, WeightedGameobject>.SelectRandom(EnemyPrefabs).Obj;
+                float distance = Vector3.Distance(transform.position, Player.position);
 
-                var enemy = Instantiate(prefab, transform.position, Quaternion.identity);
-                enemy.GetComponent<Health>().Died.AddListener(() => CanSpawn = true);
-                CanSpawn = false;
+                if(distance < MaxSpawnDistance && distance > MinSpawnDistance)
+                {
+                    var prefab = WeightedSelect<List<WeightedGameobject>, WeightedGameobject>.SelectRandom(EnemyPrefabs).Obj;
+
+                    var enemy = Instantiate(prefab, transform.position, Quaternion.identity);
+                    enemy.GetComponent<Health>().Died.AddListener(() => CanSpawn = true);
+                    CanSpawn = false;
+
+                    while(!CanSpawn) yield return null;
+                    SpawnedCount++;
+                }
+
+                if(SpawnedCount > 0) yield return new WaitForSeconds(Cooldown);
+                else yield return null;
             }
         }
     }

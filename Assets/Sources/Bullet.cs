@@ -8,24 +8,38 @@ namespace SuperCold
         [SerializeField] private float Speed;
         [SerializeField] private uint AvailableRicochets;
         [SerializeField] private float Damage;
+        [SerializeField] private int EnemyBulletsLayer;
 
         private Rigidbody2D Rigidbody;
 
         private void Start()
         {
             Rigidbody = GetComponent<Rigidbody2D>();
-            Rigidbody.linearVelocity = transform.TransformDirection(Speed * Vector3.right);            
+            Rigidbody.linearVelocity = transform.TransformDirection(Speed * Vector3.right);
+
+            GameObject.FindGameObjectWithTag("ShotSoundPlayer").GetComponent<AudioSource>().Play();
         }
 
-        /*private void FixedUpdate()
+        private void Update()
         {
-            Rigidbody.linearVelocity = Rigidbody.linearVelocity.normalized * Speed * Time.timeScale;
-        }*/
+            // A kostyl but I have only 3 hours (actually I already spent more, so let's don't refactor all game only cuz I want to remove slowmo
+            // when player shoots a bullet
+            if(gameObject.layer != EnemyBulletsLayer)
+            {
+                Time.timeScale = 1;
+            }
+        }
 
         private void OnCollisionEnter2D(Collision2D collision)
         {
             var health = collision.gameObject.GetComponent<Health>();
             
+            if(gameObject.layer == EnemyBulletsLayer && collision.gameObject.CompareTag("Enemy"))
+            {
+                Destroy(gameObject);
+                return;
+            }
+
             if (health != null)
             {
                 health.Damage(Damage);
@@ -34,11 +48,6 @@ namespace SuperCold
 
             if(AvailableRicochets <= 0) Destroy(gameObject);
             AvailableRicochets--;
-
-            /*var v = Rigidbody.linearVelocity;
-            var n = collision.GetContact(0).normal;
-
-            Rigidbody.linearVelocity = Vector2.Reflect(v, n);*/
         }
     }
 }

@@ -8,10 +8,10 @@ namespace SuperCold
     /// </summary>
     public class BulletsShield : MonoBehaviour
     {
+        [SerializeField] private int BulletsLayer;
         private void OnCollisionEnter2D(Collision2D collision)
         {
-            var bullet = collision.gameObject.GetComponent<Bullet>();
-            if(bullet != null)
+            if(collision.gameObject.layer == BulletsLayer)
             {
                 Destroy(collision.gameObject);
             }

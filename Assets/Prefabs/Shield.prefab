@@ -151,4 +151,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 139dc164eca2f2c4e85d52a3a92d53d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SuperCold.BulletsShield
-  PlayerBulletLayer: 6
+  BulletsLayer: 6
